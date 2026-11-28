@@ -7,10 +7,10 @@ un selector decide que plugin la evalua y el plugin se carga por **reflection**.
 
 ```
 adaptive-system/
-├── plugin-api/       contrato Java: ProcesadorPlugin
+├── plugin-api/       contrato Java: ProcesadorPlugin (interface)
 ├── domain/           entidades y reglas: Pregunta, Concepto, Contexto, Resultado,
-│                     RegistroEjecucion, TipoPregunta, BancoPreguntas, TextoUtil, Reglas
-├── adaptive-core/    Monitor, SelectorPlugin, CargadorPlugin (reflection), Bitacora
+│                     RegistroEjecucion, TipoPregunta, BancoPreguntas, TextoUtil
+├── adaptive-core/    Monitor, SelectorPlugin, CargadorPlugin (reflection)
 ├── plugins-java/     ProcesadorSimple, ProcesadorAlternativas
 ├── plugins-scala/    ProcesadorConceptos
 ├── persistence/      (pendiente)
