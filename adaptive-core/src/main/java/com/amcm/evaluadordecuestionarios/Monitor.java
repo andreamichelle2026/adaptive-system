@@ -10,4 +10,5 @@ public final class Monitor {
         int palabras = TextoUtil.contarPalabras(entrada);
         return new Contexto(letras, palabras);
     }
+    
 }

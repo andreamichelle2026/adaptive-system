@@ -1,6 +1,14 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package com.amcm.evaluadordecuestionarios;
 
-/** Metricas de la respuesta: cantidad de letras y de palabras. */
+/*
+ * Clase de datos que representa la métrica de cada respuesta:
+ * cantidad de letras y cantidad de palabras.
+*/
+
 public class Contexto {
     private final int cantidadLetras;
     private final int cantidadPalabras;

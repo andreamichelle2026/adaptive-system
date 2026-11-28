@@ -7,7 +7,7 @@ package com.amcm.evaluadordecuestionarios;
 import java.util.List;
 
 /**
- * Clase que representa una pregunta del cuestionario. 
+ * Clase de datos que representa una pregunta del cuestionario. 
  * Guarda su enunciado y los datos que cada plugin necesita para evaluarla. 
  * Hay tres tipos de pregunta, pero una sola clase.
  */

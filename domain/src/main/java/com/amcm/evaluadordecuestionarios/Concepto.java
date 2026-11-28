@@ -7,9 +7,9 @@ package com.amcm.evaluadordecuestionarios;
 import java.util.List;
 
 /*
- * Concepto de la rubrica de una pregunta larga: nombre, peso y sinonimos que lo cubren. 
+ * Clase de datos que representa una pregunta larga: nombre, peso y sinonimos que lo cubren. 
  * Los campos se asignan una sola vez y solo se leen mediante los getters
- * la clase ProcesadorConceptos (Scala) la consulta.
+ * el plugin ProcesadorConceptos (Scala) la consulta.
  */
 public final class Concepto {
 

@@ -1,8 +1,9 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package com.amcm.evaluadordecuestionarios;
 
-import com.amcm.evaluadordecuestionarios.persistence.RepositorioRegistros;
-
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -16,8 +17,6 @@ import java.util.Scanner;
  * Al final, la corrida se guarda en la base de datos (modulo persistence).
  */
 public class Main {
-
-    private static final String DB_URL = "jdbc:h2:file:./evaluador-db";
 
     public static void main(String[] args) {
         List<Pregunta> preguntas = BancoPreguntas.todas();
@@ -38,17 +37,14 @@ public class Main {
                 }
             }
             System.out.print("> ");
-            String entrada = teclado.hasNextLine() ? teclado.nextLine() : "";
+            String entrada = teclado.nextLine();
 
             // 1) El Monitor mide y construye el Contexto
             Contexto contexto = Monitor.crearContexto(entrada);
-            Bitacora.registrar("Contexto", contexto.getCantidadLetras() + " letras, "
-                    + contexto.getCantidadPalabras() + " palabras.");
 
             // 2) Regla de seleccion
             String nombreClase = SelectorPlugin.seleccionar(contexto);
             String motivo = SelectorPlugin.motivo(contexto);
-            Bitacora.registrar("Selector", motivo);
 
             try {
                 // 3) Reflection + validacion del contrato
@@ -59,7 +55,6 @@ public class Main {
 
                 // 4) Ejecutar y registrar
                 Resultado resultado = plugin.procesar(entrada, pregunta);
-                Bitacora.registrar("Ejecución", resultado.getResumen());
 
                 System.out.println();
                 System.out.println("  Plugin usado : " + plugin.id());
@@ -72,7 +67,6 @@ public class Main {
                 registros.add(new RegistroEjecucion(pregunta.getId(), pregunta.getTipo(),
                         plugin.id(), nombreClase, resultado.getNota(), "OK"));
             } catch (Exception e) {
-                Bitacora.registrar("Error", String.valueOf(e.getMessage()));
                 System.out.println();
                 System.out.println("  No se pudo ejecutar el plugin " + nombreClase + ": " + e.getMessage());
                 registros.add(new RegistroEjecucion(pregunta.getId(), pregunta.getTipo(),
@@ -80,24 +74,11 @@ public class Main {
             }
 
             System.out.println();
-            System.out.println("  --- Bitacora ---");
-            Bitacora.imprimirYLimpiar();
         }
 
         imprimirRegistro(registros);
-        guardar(registros);
     }
 
-    private static void guardar(List<RegistroEjecucion> registros) {
-        try {
-            RepositorioRegistros repo = new RepositorioRegistros(DB_URL, "sa", "");
-            repo.guardarEjecucion(registros);
-            System.out.println("Corrida guardada en la base de datos (corridas guardadas: "
-                    + repo.contarEjecuciones() + ").");
-        } catch (SQLException e) {
-            System.out.println("No se pudo guardar en la base de datos: " + e.getMessage());
-        }
-    }
 
     private static void imprimirRegistro(List<RegistroEjecucion> registros) {
         final String formato = "%-4s %-12s %-12s %-22s %-7s %5s%n";

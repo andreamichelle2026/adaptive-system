@@ -17,7 +17,6 @@
         <module>adaptive-core</module>
         <module>plugins-java</module>
         <module>plugins-scala</module>
-        <module>persistence</module>
         <module>launcher</module>
     </modules>
 
@@ -54,11 +53,6 @@
             <dependency>
                 <groupId>com.amcm</groupId>
                 <artifactId>plugins-scala</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.amcm</groupId>
-                <artifactId>persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <!-- terceros -->

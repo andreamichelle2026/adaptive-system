@@ -1,6 +1,6 @@
 package com.amcm.evaluadordecuestionarios.plugins
 
-import com.amcm.evaluadordecuestionarios.{Contexto, Pregunta, ProcesadorPlugin, Reglas, Resultado, TextoUtil, TipoPregunta}
+import com.amcm.evaluadordecuestionarios.{Contexto, Pregunta, ProcesadorPlugin, Resultado, TextoUtil, TipoPregunta}
 import scala.jdk.CollectionConverters._
 
 /**
@@ -13,7 +13,7 @@ class ProcesadorConceptos extends ProcesadorPlugin {
   override def id(): String = "conceptos"
 
   override def soporta(contexto: Contexto): Boolean =
-    contexto.getCantidadLetras > Reglas.LETRAS_MINIMO_CONCEPTOS && contexto.getCantidadPalabras > 1
+    contexto.getCantidadLetras > 5 && contexto.getCantidadPalabras > 1
 
   override def procesar(entrada: String, pregunta: Pregunta): Resultado = {
     if (pregunta.getTipo != TipoPregunta.LARGA)

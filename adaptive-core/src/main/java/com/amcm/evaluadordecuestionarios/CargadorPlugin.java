@@ -13,7 +13,6 @@ public final class CargadorPlugin {
 
         // Descubrir: busca en el classpath la clase cuyo nombre completo recibe como String.
         // Si no existe, lanza ClassNotFoundException.
-        Bitacora.registrar("Reflection", "Class.forName(\"" + nombreClase + "\")");
         Class<?> clase = Class.forName(nombreClase);
 
         // Validar: la clase cargada debe implementar la interfaz ProcesadorPlugin
