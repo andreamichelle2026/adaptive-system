@@ -14,7 +14,6 @@ import java.util.Scanner;
  *  2) SelectorPlugin devuelve el nombre de la clase a usar y el motivo;
  *  3) CargadorPlugin la crea con reflection y valida que cumpla ProcesadorPlugin;
  *  4) se ejecuta procesar(entrada, pregunta) y se registra el resultado.
- * Al final, la corrida se guarda en la base de datos (modulo persistence).
  */
 public class Main {
 
@@ -27,6 +26,11 @@ public class Main {
         System.out.println("Responde cada pregunta y pulsa Enter. Son " + preguntas.size() + " preguntas.");
 
         for (Pregunta pregunta : preguntas) {
+        
+        // Mostrar y leer. Imprime el número, el tipo y el enunciado. 
+        // Si la pregunta es de alternativas, también lista las opciones rotuladas A, B, C, D. 
+        // Luego lee la respuesta del estudiante.
+            
             System.out.printf("%nPregunta %d/%d [%s]%n%s%n",
                     pregunta.getId(), preguntas.size(), pregunta.getTipo(), pregunta.getEnunciado());
             if (pregunta.getTipo() == TipoPregunta.ALTERNATIVAS) {
@@ -39,23 +43,36 @@ public class Main {
             System.out.print("> ");
             String entrada = teclado.nextLine();
 
-            // 1) El Monitor mide y construye el Contexto
+        // Medir (Monitor). Cuenta las letras y las palabras de la respuesta 
+        // y las guarda en el objeto contexto.
             Contexto contexto = Monitor.crearContexto(entrada);
 
-            // 2) Regla de seleccion
+        // Decidir (SelectorPlugin). 
+        // SelectorPlugin.seleccionar(contexto) devuelve el nombre de la clase 
+        // que debe evaluar la respuesta, y motivo(contexto) explica por qué:
+        //      1 letra y 1 palabra → ProcesadorAlternativas (Java)
+        //      Varias letras y 1 palabra → ProcesadorSimple (Java)
+        //      Más de 5 letras y varias palabras → ProcesadorConceptos (Scala)
+        //      Cualquier otro caso → ProcesadorSimple
             String nombreClase = SelectorPlugin.seleccionar(contexto);
             String motivo = SelectorPlugin.motivo(contexto);
 
             try {
-                // 3) Reflection + validacion del contrato
+        // Cargar y ejecutar. 
+        // CargadorPlugin.crear(nombreClase) crea el objeto plugin mediante reflexión 
+        // y comprueba que cumpla el contrato ProcesadorPlugin. 
+        // Después Main verifica con soporta(contexto) que el plugin acepta esa respuesta.
                 ProcesadorPlugin plugin = CargadorPlugin.crear(nombreClase);
                 if (!plugin.soporta(contexto)) {
                     throw new IllegalStateException("el plugin '" + plugin.id() + "' no soporta este contexto");
                 }
 
-                // 4) Ejecutar y registrar
+        // Ejecutar y registrar. Lllama a plugin.procesar(entrada, pregunta), 
+        // que devuelve un Resultado con un resumen y una nota entre 0.0 y 1.0.
                 Resultado resultado = plugin.procesar(entrada, pregunta);
 
+        // Con ese resultado, se muestra al usuario el plugin usado, la clase cargada, 
+        // el motivo de la selección, el resumen y la nota, y añade un RegistroEjecucion con estado OK.
                 System.out.println();
                 System.out.println("  Plugin usado : " + plugin.id());
                 System.out.println("  Clase cargada: " + nombreClase);
@@ -76,6 +93,8 @@ public class Main {
             System.out.println();
         }
 
+        // imprimirRegistro muestra una tabla con pregunta, tipo, plugin, clase, estado y nota, y calcula la nota final: 
+        // la suma de las notas, expresada sobre el total de preguntas.
         imprimirRegistro(registros);
     }
 
