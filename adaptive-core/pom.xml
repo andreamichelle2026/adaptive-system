@@ -15,5 +15,10 @@
     <dependencies>
         <dependency><groupId>com.amcm</groupId><artifactId>domain</artifactId></dependency>
         <dependency><groupId>com.amcm</groupId><artifactId>plugin-api</artifactId></dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 </project>

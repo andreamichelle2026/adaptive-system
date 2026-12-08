@@ -6,14 +6,14 @@ package com.amcm.evaluadordecuestionarios;
 
 import java.util.List;
 
-/** 12 preguntas de fundamentos de Java: 6 cortas + 2 de alternativas + 2 abiertas. */
+/** 10 preguntas de fundamentos de Java: 6 cortas + 2 de alternativas + 2 abiertas. */
 public final class BancoPreguntas {
 
     private BancoPreguntas() {}
 
     public static List<Pregunta> todas() {
         return List.of(
-            // ---------- Respuesta corta (modo validacion -> ProcesadorSimple, Java) ----------
+            // ---------- Respuesta corta (ProcesadorSimple, Java) ----------
             Pregunta.corta(1, "Que palabra clave se usa para declarar una constante (variable que no cambia)?", "final"),
             Pregunta.corta(2, "Cual es el tipo primitivo para numeros enteros de 32 bits?", "int"),
             Pregunta.corta(3, "Que palabra clave se usa para crear un objeto nuevo?", "new"),
@@ -21,13 +21,13 @@ public final class BancoPreguntas {
             Pregunta.corta(5, "Que palabra clave se usa para que una clase herede de otra?", "extends"),
             Pregunta.corta(6, "Que tipo primitivo almacena solo verdadero o falso?", "boolean"),
 
-            // ---------- Alternativas (A-D -> ProcesadorAlternativas, Java) ----------
+            // ---------- Alternativas (ProcesadorAlternativas, Java) ----------
             Pregunta.alternativas(7, "Cual de los siguientes NO es un tipo primitivo en Java?", 'C',
                 "int", "boolean", "String", "double"),
             Pregunta.alternativas(8, "Que imprime System.out.println(7 / 2); ?", 'B',
                 "3.5", "3", "4", "3.0"),
 
-            // ---------- Respuesta abierta (sin modo validacion -> ProcesadorConceptos, Scala) ----------
+            // ---------- Respuesta abierta (ProcesadorConceptos, Scala) ----------
             Pregunta.larga(9, "Explica que es una clase y que es un objeto en Java.",
                 new Concepto("clase como plantilla", 1.0, "plantilla", "molde", "modelo", "plano", "blueprint"),
                 new Concepto("objeto como instancia", 1.0, "instancia", "instanci", "ejemplar"),
